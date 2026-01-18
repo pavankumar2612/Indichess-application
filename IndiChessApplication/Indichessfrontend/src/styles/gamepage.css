@@ -1,0 +1,740 @@
+:root{
+  /* Use semantic tokens from global.css */
+  --ig-bg: var(--bg-app);
+  --ig-panel: var(--bg-panel);
+  --ig-card: var(--bg-elevated);
+  --ig-border: rgba(255,255,255,0.08);
+  --ig-text: var(--text-primary);
+  --ig-muted: var(--text-muted);
+  /* Board colors - increased contrast */
+  --ig-green-dark: var(--board-dark);
+  --ig-green-light: var(--board-light);
+  /* Clock colors */
+  --clock-active: var(--accent-primary);
+  --clock-warning: var(--accent-warn);
+  --clock-danger: #ef4444;
+  --clock-inactive: rgba(255,255,255,0.15);
+}
+
+.ig-game{
+  min-height:100vh;
+  background:var(--ig-bg);
+  color:var(--ig-text);
+}
+
+.ig-shell{
+  width:min(1280px,100%);
+  margin:0 auto;
+  padding:16px;
+  display:grid;
+  grid-template-columns:240px auto 380px;
+  gap:16px;
+  align-items:start;
+}
+
+.ig-sidebar{
+  background:var(--ig-panel);
+  border:1px solid var(--ig-border);
+  border-radius:8px;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  position:sticky;
+  top:16px;
+  /* Minimize sidebar - less distraction during play */
+  opacity: 0.85;
+  transition: opacity 0.1s ease-out;
+}
+.ig-sidebar:hover{
+  opacity: 1;
+}
+
+.ig-brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.ig-brand-mark{
+  width:28px;height:28px;border-radius:10px;
+  background:linear-gradient(135deg,#4ade80,#60a5fa);
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(96,165,250,0.3);
+}
+.ig-brand:hover .ig-brand-mark{
+  transform: rotate(5deg) scale(1.05);
+  box-shadow: 0 6px 16px rgba(96,165,250,0.4);
+}
+.ig-nav{
+  display:grid;
+  gap:6px;
+}
+.ig-navbtn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 10px;
+  border-radius:12px;
+  background:transparent;
+  border:1px solid transparent;
+  color:rgba(232,235,245,0.92);
+  cursor:pointer;
+  transition: all 0.1s ease-out;
+}
+.ig-navbtn:hover{
+  background:rgba(255,255,255,0.05);
+  border-color:rgba(255,255,255,0.08);
+  transform: translateX(4px);
+}
+.ig-dot{
+  width:10px;height:10px;border-radius:999px;
+  background:rgba(255,255,255,0.16);
+  border:1px solid rgba(255,255,255,0.10);
+}
+.ig-sidecard{
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:14px;
+  background:rgba(255,255,255,0.04);
+  padding:12px;
+  display:grid;
+  gap:10px;
+}
+.ig-row{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+}
+.ig-pill{
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(0,0,0,0.22);
+  padding:8px 12px;
+  border-radius:8px;
+  font-weight:600;
+  font-size:13px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+/* Clock-specific styling - MAXIMUM VISIBILITY for blitz */
+.ig-clock{
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Roboto Mono', 'Courier New', monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight:800;
+  font-size:22px;
+  letter-spacing:0.08em;
+  padding:12px 20px;
+  border-radius:8px;
+  border:2.5px solid;
+  /* Fast transitions */
+  transition: all 0.1s ease-out;
+  min-width:120px;
+  text-align:center;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  /* High contrast for instant reading */
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+/* Reserve clock space even when timer is OFF */
+.ig-clock-placeholder{
+  min-width:120px;
+  height:48px;
+}
+.ig-clock.active{
+  background:rgba(96,165,250,0.2);
+  border-color:rgba(96,165,250,0.7);
+  color:#60a5fa;
+  box-shadow: 0 0 24px rgba(96,165,250,0.4), inset 0 0 24px rgba(96,165,250,0.15), 0 2px 8px rgba(0,0,0,0.3);
+  animation: clock-pulse 2s ease-in-out infinite;
+  font-weight:900;
+}
+.ig-clock.active.warning{
+  background:rgba(245,158,11,0.25);
+  border-color:rgba(245,158,11,0.7);
+  color:#fbbf24;
+  box-shadow: 0 0 28px rgba(245,158,11,0.5), inset 0 0 28px rgba(245,158,11,0.2), 0 2px 8px rgba(0,0,0,0.3);
+  animation: clock-pulse-fast 1s ease-in-out infinite;
+  font-weight:900;
+}
+.ig-clock.active.danger{
+  background:rgba(239,68,68,0.3);
+  border-color:rgba(239,68,68,0.9);
+  color:#f87171;
+  box-shadow: 0 0 32px rgba(239,68,68,0.6), inset 0 0 32px rgba(239,68,68,0.25), 0 2px 8px rgba(0,0,0,0.3);
+  animation: clock-pulse-fast 0.5s ease-in-out infinite;
+  font-weight:900;
+}
+.ig-clock.inactive{
+  background:rgba(255,255,255,0.04);
+  border-color:rgba(255,255,255,0.12);
+  color:rgba(255,255,255,0.4);
+  font-weight:600;
+}
+@keyframes clock-pulse {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(96,165,250,0.3), inset 0 0 20px rgba(96,165,250,0.1);
+  }
+  50% { 
+    box-shadow: 0 0 28px rgba(96,165,250,0.4), inset 0 0 24px rgba(96,165,250,0.15);
+  }
+}
+@keyframes clock-pulse-fast {
+  0%, 100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% { 
+    opacity: 0.95;
+    transform: scale(1.02);
+  }
+}
+/* Primary button style */
+.ig-btn{
+  border-radius:12px;
+  padding:10px 12px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:rgba(255,255,255,0.06);
+  color:var(--ig-text);
+  cursor:pointer;
+  font-weight:900;
+  transition: all 0.1s ease-out;
+}
+.ig-btn:hover{
+  background:rgba(255,255,255,0.09);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.ig-btn:active{
+  transform: translateY(0);
+}
+.ig-btn-danger{
+  border-color:rgba(239,68,68,0.25);
+  background:rgba(239,68,68,0.12);
+}
+.ig-btn-danger:hover{ background:rgba(239,68,68,0.18); }
+.ig-btn-primary{
+  border-color:rgba(96,165,250,0.4);
+  background:rgba(96,165,250,0.15);
+  color: var(--accent-primary);
+}
+.ig-btn-primary:hover{ 
+  background:rgba(96,165,250,0.25);
+  border-color:rgba(96,165,250,0.6);
+}
+
+.ig-center{
+  display:grid;
+  gap:12px;
+  align-items:start;
+}
+
+.ig-card{
+  background:var(--ig-card);
+  border:1px solid var(--ig-border);
+  border-radius:8px;
+  box-shadow:0 4px 16px rgba(0,0,0,0.3), 0 1px 4px rgba(0,0,0,0.15);
+  /* Remove hover transitions - instant feedback only */
+}
+/* Board card should not have hover effects - it's the focus */
+
+.ig-playerbar{
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  transition: all 0.1s ease-out;
+  /* Minimize player info - clock is more important */
+}
+/* Active player highlighting */
+.ig-playerbar.active{
+  background: rgba(96,165,250,0.08);
+  border-left: 2px solid rgba(96,165,250,0.6);
+  border-color: rgba(96,165,250,0.2);
+}
+.ig-player-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  /* Reduce size to prioritize clock */
+  flex-shrink: 1;
+  min-width: 0;
+}
+.ig-avatar{
+  width:32px;
+  height:32px;
+  border-radius:8px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  /* No hover effects - minimize distractions */
+  flex-shrink: 0;
+}
+.ig-player-name{ 
+  font-weight:600; 
+  font-size:13px; 
+  letter-spacing:-0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ig-player-sub{ 
+  font-size:11px; 
+  opacity:0.55; 
+  margin-top:1px; 
+  font-weight:500;
+}
+
+.ig-status{
+  padding:8px 12px;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.08);
+  background:rgba(0,0,0,0.2);
+  font-size:12px;
+  color:rgba(232,235,245,0.75);
+  /* Less prominent - don't distract from game */
+  margin: 0 0 4px 0;
+}
+.ig-error{
+  border:1px solid rgba(255,0,0,0.2);
+  background:rgba(255,0,0,0.1);
+  padding:8px 12px;
+  border-radius:8px;
+  color:#ff9999;
+  font-size:12px;
+  /* Less prominent */
+  margin: 0 0 4px 0;
+}
+
+.ig-boardwrap{ 
+  padding:20px; 
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.ig-boardframe{ 
+  position:relative; 
+  width:fit-content; 
+}
+.ig-boardgrid{
+  display:grid;
+  grid-template-columns:repeat(8,60px);
+  grid-template-rows:repeat(8,60px);
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,0.1);
+  /* Visually dominant board container */
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.3);
+  background: var(--ig-green-dark);
+  /* Ensure board remains perfectly square */
+  aspect-ratio: 1 / 1;
+}
+.ig-sq{
+  width:60px;
+  height:60px;
+  border:0;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  font-size:36px;
+  line-height:1;
+  /* Fast transitions */
+  transition: background-color 0.1s ease-out, transform 0.1s ease-out;
+  position: relative;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Improve piece rendering */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+/* Ensure piece text appears above overlays */
+.ig-sq > * {
+  position: relative;
+  z-index: 1;
+}
+/* Increased contrast between light/dark squares */
+.ig-sq.light{ 
+  background:var(--ig-green-light); 
+  color:#0a0a0a; 
+  font-weight:500;
+}
+.ig-sq.dark{ 
+  background:var(--ig-green-dark); 
+  color:#0a0a0a; 
+  font-weight:500;
+}
+.ig-sq:hover:not(.selected):not(.last-move){
+  background: rgba(255,255,255,0.2) !important;
+  z-index: 10;
+}
+/* Selected square utility class */
+.ig-sq.selected{
+  background: rgba(96,165,250,0.4) !important;
+  outline:3px solid rgba(96,165,250,1);
+  outline-offset:-3px;
+  box-shadow: inset 0 0 0 1px rgba(96,165,250,0.6), 0 0 12px rgba(96,165,250,0.5);
+  z-index: 5;
+}
+/* Last move utility class */
+.ig-sq.last-move{
+  position: relative;
+}
+.ig-sq.last-move::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,0,0.15);
+  pointer-events: none;
+  z-index: 0;
+}
+/* Legal move indicators utility class */
+.ig-sq.target{
+  position: relative;
+}
+/* Legal move dot indicator via pseudo-element */
+.ig-sq.target::before{
+  content: '';
+  position: absolute;
+  inset: 50%;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(46,213,115,0.65);
+  border: 2.5px solid rgba(46,213,115,0.9);
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  pointer-events: none;
+  transition: transform 0.1s ease-out;
+}
+.ig-sq.target:hover::before{
+  background: rgba(46,213,115,0.85);
+  border-color: rgba(46,213,115,1);
+  transform: translate(-50%, -50%) scale(1.15);
+}
+/* For squares with pieces (captures), show a prominent ring */
+.ig-sq.target::after{
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  border: 3px solid rgba(46,213,115,0.7);
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.8;
+  transition: opacity 0.1s ease-out, border-color 0.1s ease-out;
+}
+.ig-sq.target:hover::after{
+  border-color: rgba(46,213,115,0.95);
+  opacity: 1;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.8; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+.ig-coords-ranks{
+  position:absolute; 
+  left:-22px; 
+  top:0;
+  height:100%;
+  display:grid;
+  grid-template-rows:repeat(8,60px);
+  align-items:center;
+  font-size:11px;
+  font-weight:600;
+  opacity:0.5;
+  color:var(--ig-text);
+  /* Instant - no transition */
+}
+.ig-coords-files{
+  position:absolute; 
+  left:0; 
+  bottom:-22px;
+  width:100%;
+  display:grid;
+  grid-template-columns:repeat(8,60px);
+  justify-items:center;
+  font-size:11px;
+  font-weight:600;
+  opacity:0.5;
+  color:var(--ig-text);
+  /* Instant - no transition */
+}
+
+.ig-right{
+  display:grid;
+  gap:12px;
+  position:sticky;
+  top:16px;
+}
+.ig-panel-title{
+  font-weight:900;
+  margin:0;
+  padding:12px 12px 0 12px;
+  font-size:14px;
+  opacity:0.9;
+}
+.ig-moves{
+  padding:12px;
+  max-height:520px;
+  overflow:auto;
+}
+.ig-move-row{
+  display:grid;
+  grid-template-columns:34px 1fr 1fr;
+  gap:10px;
+  padding:8px 10px;
+  border-radius:12px;
+  transition: all 0.1s ease-out;
+}
+.ig-move-row:nth-child(odd){ background:rgba(255,255,255,0.04); }
+.ig-move-row:hover{
+  background:rgba(255,255,255,0.08);
+  transform: translateX(4px);
+}
+.ig-move-no{ opacity:0.7; font-weight:900; }
+.ig-move{
+  font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New",monospace;
+  font-size:12px;
+  opacity:0.8;
+  /* Fast transitions */
+  transition: all 0.1s ease-out;
+  cursor:pointer;
+  padding:2px 4px;
+  border-radius:4px;
+}
+.ig-move:hover{
+  opacity:1;
+  color: #60a5fa;
+  background:rgba(96,165,250,0.1);
+}
+
+.ig-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:10px;
+  padding:12px;
+}
+/* Secondary button style - muted and lighter */
+.ig-action{
+  border-radius:8px;
+  padding:10px 14px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.05);
+  color:var(--ig-text);
+  cursor:pointer;
+  font-weight:600;
+  font-size:12px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  /* Fast transitions */
+  transition: all 0.1s ease-out;
+}
+.ig-action:hover{
+  background:rgba(255,255,255,0.1);
+  border-color:rgba(255,255,255,0.15);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.ig-action:active{
+  transform: translateY(0);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+.ig-action-danger{
+  border-color:rgba(239,68,68,0.25);
+  background:rgba(239,68,68,0.12);
+}
+.ig-action-danger:hover{
+  background:rgba(239,68,68,0.18);
+  transform: translateY(-1px);
+}
+
+/* Modal Animations */
+@keyframes modalFadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes modalSlideUp {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Modal Styles - Clean and Modern */
+.ig-modal-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+  animation:modalFadeIn 0.2s ease-out;
+}
+.ig-modal-content{
+  background:var(--ig-card);
+  border:1px solid rgba(255,255,255,0.12);
+  border-radius:12px;
+  padding:24px;
+  width:90%;
+  max-width:400px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6), 0 8px 24px rgba(0,0,0,0.4);
+  animation:modalSlideUp 0.2s ease-out;
+  position:relative;
+}
+.ig-modal-title{
+  font-size:18px;
+  font-weight:700;
+  color:var(--ig-text);
+  margin:0 0 20px 0;
+  letter-spacing:-0.01em;
+}
+.ig-modal-body{
+  color:rgba(232,235,245,0.85);
+  font-size:14px;
+  margin-bottom:20px;
+  line-height:1.5;
+}
+.ig-modal-actions{
+  display:flex;
+  gap:10px;
+  margin-top:20px;
+}
+.ig-modal-btn{
+  flex:1;
+  padding:12px 20px;
+  border-radius:8px;
+  border:1px solid;
+  font-weight:600;
+  font-size:14px;
+  cursor:pointer;
+  transition:all 0.1s ease-out;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.ig-modal-btn-primary{
+  background:rgba(34,197,94,0.15);
+  border-color:rgba(34,197,94,0.4);
+  color:#4ade80;
+}
+.ig-modal-btn-primary:hover{
+  background:rgba(34,197,94,0.25);
+  border-color:rgba(34,197,94,0.6);
+  transform:translateY(-1px);
+  box-shadow:0 4px 12px rgba(34,197,94,0.2);
+}
+.ig-modal-btn-primary:active{
+  transform:translateY(0);
+}
+.ig-modal-btn-secondary{
+  background:rgba(255,255,255,0.05);
+  border-color:rgba(255,255,255,0.12);
+  color:var(--ig-text);
+}
+.ig-modal-btn-secondary:hover{
+  background:rgba(255,255,255,0.1);
+  border-color:rgba(255,255,255,0.18);
+  transform:translateY(-1px);
+}
+.ig-modal-btn-secondary:active{
+  transform:translateY(0);
+}
+/* Promotion Modal Specific */
+.ig-promotion-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-bottom:20px;
+}
+.ig-promotion-piece{
+  aspect-ratio:1/1;
+  width:100%;
+  min-height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:40px;
+  background:rgba(255,255,255,0.06);
+  border:2px solid rgba(255,255,255,0.12);
+  border-radius:10px;
+  cursor:pointer;
+  transition:all 0.1s ease-out;
+  color:#0a0a0a;
+  font-weight:500;
+}
+.ig-promotion-piece:hover{
+  background:rgba(96,165,250,0.2);
+  border-color:rgba(96,165,250,0.5);
+  transform:scale(1.05);
+  box-shadow:0 4px 16px rgba(96,165,250,0.3);
+}
+.ig-promotion-piece:active{
+  transform:scale(0.98);
+}
+/* Draw Offer Modal Specific */
+.ig-draw-offer-text{
+  margin-bottom:24px;
+  font-size:14px;
+  color:rgba(232,235,245,0.9);
+  line-height:1.6;
+}
+.ig-draw-offer-text strong{
+  color:var(--ig-text);
+  font-weight:600;
+}
+
+@media (max-width: 980px){
+  .ig-shell{ 
+    grid-template-columns:1fr; 
+    padding:12px;
+  }
+  .ig-sidebar{ display:none; }
+  .ig-right{ position:static; }
+  .ig-boardwrap{
+    padding:12px;
+  }
+  .ig-boardgrid{
+    grid-template-columns:repeat(8,minmax(44px,1fr));
+    grid-template-rows:repeat(8,minmax(44px,1fr));
+  }
+  .ig-sq{ 
+    width:auto; 
+    height:auto; 
+    aspect-ratio:1/1; 
+    font-size:28px;
+  }
+  .ig-clock{
+    font-size:18px;
+    padding:10px 16px;
+    min-width:100px;
+  }
+  .ig-playerbar{
+    padding:10px 12px;
+  }
+  .ig-coords-ranks{
+    grid-template-rows:repeat(8,minmax(44px,1fr));
+  }
+  .ig-coords-files{
+    grid-template-columns:repeat(8,minmax(44px,1fr));
+  }
+  .ig-modal-content{
+    padding:20px;
+    max-width:90%;
+  }
+  .ig-promotion-piece{
+    min-height:60px;
+    font-size:32px;
+  }
+}
+
+
+

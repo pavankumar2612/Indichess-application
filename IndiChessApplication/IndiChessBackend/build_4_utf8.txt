@@ -1,0 +1,23 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.example:IndiChessBackend >--------------------
+[INFO] Building IndiChessBackend 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ IndiChessBackend ---
+[INFO] Deleting C:\Users\pavan kumar reddy\OneDrive\Desktop\New folder\IndiChessApplication-chessify\IndiChessBackend\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ IndiChessBackend ---
+[INFO] skip non existing resourceDirectory C:\Users\pavan kumar reddy\OneDrive\Desktop\New folder\IndiChessApplication-chessify\IndiChessBackend\src\main\resources
+[INFO] skip non existing resourceDirectory C:\Users\pavan kumar reddy\OneDrive\Desktop\New folder\IndiChessApplication-chessify\IndiChessBackend\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ IndiChessBackend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 49 source files with javac [debug parameters release 17] to target\classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.971 s
+[INFO] Finished at: 2026-01-17T11:04:55+05:30
+[INFO] ------------------------------------------------------------------------

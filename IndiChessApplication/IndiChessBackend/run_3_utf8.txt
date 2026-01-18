@@ -1,0 +1,91 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.example:IndiChessBackend >--------------------
+[INFO] Building IndiChessBackend 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> spring-boot:4.0.1:run (default-cli) > test-compile @ IndiChessBackend >>>
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ IndiChessBackend ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ IndiChessBackend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ IndiChessBackend ---
+[INFO] Copying 1 resource from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ IndiChessBackend ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] <<< spring-boot:4.0.1:run (default-cli) < test-compile @ IndiChessBackend <<<
+[INFO] 
+[INFO] 
+[INFO] --- spring-boot:4.0.1:run (default-cli) @ IndiChessBackend ---
+[INFO] Attaching agents: []
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.1)
+
+2026-01-17T11:17:09.034+05:30  INFO 19848 --- [IndiChessBackend] [           main] c.e.I.IndiChessBackendApplication        : Starting IndiChessBackendApplication using Java 17.0.12 with PID 19848 (C:\Users\pavan kumar reddy\OneDrive\Desktop\New folder\IndiChessApplication-chessify\IndiChessBackend\target\classes started by pavan kumar reddy in C:\Users\pavan kumar reddy\OneDrive\Desktop\New folder\IndiChessApplication-chessify\IndiChessBackend)
+2026-01-17T11:17:09.042+05:30  INFO 19848 --- [IndiChessBackend] [           main] c.e.I.IndiChessBackendApplication        : No active profile set, falling back to 1 default profile: "default"
+2026-01-17T11:17:11.962+05:30  INFO 19848 --- [IndiChessBackend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-17T11:17:12.333+05:30  INFO 19848 --- [IndiChessBackend] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 344 ms. Found 4 JPA repository interfaces.
+2026-01-17T11:17:16.956+05:30  INFO 19848 --- [IndiChessBackend] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8080 (http)
+2026-01-17T11:17:17.056+05:30  INFO 19848 --- [IndiChessBackend] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-17T11:17:17.057+05:30  INFO 19848 --- [IndiChessBackend] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-01-17T11:17:18.023+05:30  INFO 19848 --- [IndiChessBackend] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 8823 ms
+2026-01-17T11:17:18.767+05:30  INFO 19848 --- [IndiChessBackend] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-01-17T11:17:18.899+05:30  INFO 19848 --- [IndiChessBackend] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.0.Final
+2026-01-17T11:17:20.056+05:30  INFO 19848 --- [IndiChessBackend] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-17T11:17:20.142+05:30  INFO 19848 --- [IndiChessBackend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-17T11:17:21.145+05:30  INFO 19848 --- [IndiChessBackend] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@53918b5e
+2026-01-17T11:17:21.151+05:30  INFO 19848 --- [IndiChessBackend] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-17T11:17:21.272+05:30  WARN 19848 --- [IndiChessBackend] [           main] org.hibernate.orm.deprecation            : HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-01-17T11:17:21.337+05:30  INFO 19848 --- [IndiChessBackend] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:mysql://localhost:3306/indichess?createDatabaseIfNotExist=true]
+	Database driver: MySQL Connector/J
+	Database dialect: MySQLDialect
+	Database version: 8.0.43
+	Default catalog/schema: indichess/undefined
+	Autocommit mode: undefined/unknown
+	Isolation level: REPEATABLE_READ [default REPEATABLE_READ]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-17T11:17:30.589+05:30  INFO 19848 --- [IndiChessBackend] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: create table matches (id bigint not null auto_increment, created_at datetime(6) not null, current_ply integer, fen_current varchar(200), finished_at datetime(6), game_type enum ('BLITZ','RAPID','STANDARD'), last_move_uci varchar(10), started_at datetime(6), status enum ('DRAW','IN_PROGRESS','PLAYER1_WON','PLAYER2_WON'), updated_at datetime(6), player1_id bigint not null, player2_id bigint not null, primary key (id)) engine=InnoDB
+Hibernate: create table moves (id bigint not null auto_increment, color enum ('BLACK','WHITE'), created_at datetime(6), fen_after varchar(255), fen_before varchar(255), move_number integer not null, ply integer not null, san varchar(255), uci varchar(255), match_id bigint not null, primary key (id)) engine=InnoDB
+Hibernate: create table user_ratings (id bigint not null auto_increment, draws integer not null, game_type enum ('BLITZ','RAPID','STANDARD') not null, games_played integer not null, losses integer not null, rating integer not null, updated_at datetime(6), wins integer not null, user_id bigint not null, primary key (id)) engine=InnoDB
+Hibernate: create table users (user_id bigint not null auto_increment, country varchar(255), email_id varchar(255), password varchar(512), pfp_url varchar(255), rating integer, user_name varchar(50), primary key (user_id)) engine=InnoDB
+Hibernate: alter table moves drop index UK5ill9yu89c0jin0knbjher37y
+Hibernate: alter table moves add constraint UK5ill9yu89c0jin0knbjher37y unique (match_id, ply)
+Hibernate: alter table user_ratings drop index UKhi3fwbyqb26srwy1041i01t3r
+Hibernate: alter table user_ratings add constraint UKhi3fwbyqb26srwy1041i01t3r unique (user_id, game_type)
+Hibernate: alter table users drop index UKpwrpg821nujmmnavoq7s420jn
+Hibernate: alter table users add constraint UKpwrpg821nujmmnavoq7s420jn unique (email_id)
+Hibernate: alter table users drop index UKk8d0f2n7n88w1a16yhua64onx
+Hibernate: alter table users add constraint UKk8d0f2n7n88w1a16yhua64onx unique (user_name)
+Hibernate: alter table matches add constraint FK399aa3d3u7tilrrvtuj396nuj foreign key (player1_id) references users (user_id)
+Hibernate: alter table matches add constraint FKf9p2o4y87q9pjb8dgn34np8wk foreign key (player2_id) references users (user_id)
+Hibernate: alter table moves add constraint FKak61stg1c88nsisxv5n0wx6wu foreign key (match_id) references matches (id)
+Hibernate: alter table user_ratings add constraint FK79iiaqgo1bq1whumiv3evhfos foreign key (user_id) references users (user_id)
+2026-01-17T11:17:32.284+05:30  INFO 19848 --- [IndiChessBackend] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-17T11:17:33.243+05:30  INFO 19848 --- [IndiChessBackend] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-01-17T11:17:34.648+05:30  INFO 19848 --- [IndiChessBackend] [           main] eAuthenticationProviderManagerConfigurer : Global AuthenticationManager configured with AuthenticationProvider bean with name authenticationProvider
+2026-01-17T11:17:34.650+05:30  WARN 19848 --- [IndiChessBackend] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with an AuthenticationProvider bean. UserDetailsService beans will not be used by Spring Security for automatically configuring username/password login. Consider removing the AuthenticationProvider bean. Alternatively, consider using the UserDetailsService in a manually instantiated DaoAuthenticationProvider. If the current configuration is intentional, to turn off this warning, increase the logging level of 'org.springframework.security.config.annotation.authentication.configuration.InitializeUserDetailsBeanManagerConfigurer' to ERROR
+2026-01-17T11:17:35.146+05:30  WARN 19848 --- [IndiChessBackend] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-17T11:17:45.460+05:30  INFO 19848 --- [IndiChessBackend] [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : Starting...
+2026-01-17T11:17:45.477+05:30  INFO 19848 --- [IndiChessBackend] [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : BrokerAvailabilityEvent[available=true, SimpleBrokerMessageHandler [org.springframework.messaging.simp.broker.DefaultSubscriptionRegistry@5a2ce458]]
+2026-01-17T11:17:45.479+05:30  INFO 19848 --- [IndiChessBackend] [           main] o.s.m.s.b.SimpleBrokerMessageHandler     : Started.
+2026-01-17T11:17:45.731+05:30  INFO 19848 --- [IndiChessBackend] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8080 (http) with context path '/'
+2026-01-17T11:17:45.753+05:30  INFO 19848 --- [IndiChessBackend] [           main] c.e.I.IndiChessBackendApplication        : Started IndiChessBackendApplication in 37.707 seconds (process running for 38.98)

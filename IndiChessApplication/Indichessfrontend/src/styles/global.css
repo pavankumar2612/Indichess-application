@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Modern, readable font stack - Inter preferred, fallback to system fonts */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+
+  /* Semantic color tokens - Royal Midnight Theme */
+  --bg-app: #020617; /* Slate 950 */
+  --bg-panel: #0f172a; /* Slate 900 */
+  --bg-elevated: #1e293b; /* Slate 800 */
+  
+  --accent-primary: #8b5cf6; /* Violet 500 */
+  --accent-active: #7c3aed; /* Violet 600 */
+  --accent-warn: #f43f5e; /* Rose 500 */
+  
+  --text-primary: #f8fafc; /* Slate 50 */
+  --text-muted: #94a3b8; /* Slate 400 */
+  
+  /* Board colors - Slate/Cool Gray */
+  --board-light: #e2e8f0; /* Slate 200 */
+  --board-dark: #475569; /* Slate 600 */
+}
+
+body {
+  margin: 0;
+  background: var(--bg-app);
+  color: var(--text-primary);
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Improve text rendering */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+/* Tabular numbers for consistent spacing in clocks and numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+

@@ -1,0 +1,72 @@
+﻿[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------< com.example:IndiChessBackend >--------------------
+[INFO] Building IndiChessBackend 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.5.0:clean (default-clean) @ IndiChessBackend ---
+[INFO] Deleting C:\Users\pavan kumar reddy\OneDrive\Desktop\New folder\IndiChessApplication-chessify\IndiChessBackend\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ IndiChessBackend ---
+[INFO] skip non existing resourceDirectory C:\Users\pavan kumar reddy\OneDrive\Desktop\New folder\IndiChessApplication-chessify\IndiChessBackend\src\main\resources
+[INFO] skip non existing resourceDirectory C:\Users\pavan kumar reddy\OneDrive\Desktop\New folder\IndiChessApplication-chessify\IndiChessBackend\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ IndiChessBackend ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 49 source files with javac [debug parameters release 17] to target\classes
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/config/JwtHandshakeInterceptor.java:[37,56] ')' expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/config/JwtHandshakeInterceptor.java:[37,57] not a statement
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/config/JwtHandshakeInterceptor.java:[37,71] ';' expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/config/WebSocketPrincipalHandshakeHandler.java:[16,43] ')' expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/config/WebSocketPrincipalHandshakeHandler.java:[16,44] not a statement
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/config/WebSocketPrincipalHandshakeHandler.java:[16,58] ';' expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/exception/ApiErrorResponse.java:[6,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/ChallengeRequest.java:[5,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/ChallengeResponse.java:[5,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/MatchmakingStatusResponse.java:[5,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/SignupRequest.java:[7,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/SignupRequest.java:[10,9] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/SignupRequest.java:[14,9] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/SignupRequest.java:[18,9] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/StartMatchRequest.java:[6,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/StartMatchRequest.java:[8,9] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/UserResponseDto.java:[3,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/UserSearchResponse.java:[3,8] class, interface, or enum expected
+[INFO] 18 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.305 s
+[INFO] Finished at: 2026-01-17T10:48:32+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile) on project IndiChessBackend: Compilation failure: Compilation failure: 
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/config/JwtHandshakeInterceptor.java:[37,56] ')' expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/config/JwtHandshakeInterceptor.java:[37,57] not a statement
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/config/JwtHandshakeInterceptor.java:[37,71] ';' expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/config/WebSocketPrincipalHandshakeHandler.java:[16,43] ')' expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/config/WebSocketPrincipalHandshakeHandler.java:[16,44] not a statement
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/config/WebSocketPrincipalHandshakeHandler.java:[16,58] ';' expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/exception/ApiErrorResponse.java:[6,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/ChallengeRequest.java:[5,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/ChallengeResponse.java:[5,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/MatchmakingStatusResponse.java:[5,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/SignupRequest.java:[7,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/SignupRequest.java:[10,9] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/SignupRequest.java:[14,9] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/SignupRequest.java:[18,9] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/StartMatchRequest.java:[6,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/StartMatchRequest.java:[8,9] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/UserResponseDto.java:[3,8] class, interface, or enum expected
+[ERROR] /C:/Users/pavan kumar reddy/OneDrive/Desktop/New folder/IndiChessApplication-chessify/IndiChessBackend/src/main/java/com/example/IndiChessBackend/model/DTO/UserSearchResponse.java:[3,8] class, interface, or enum expected
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
